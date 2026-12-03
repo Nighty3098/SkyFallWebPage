@@ -5,6 +5,7 @@ import Noise from '@/components/Noise'
 import Hero from '@/sections/Hero'
 import Manifesto from '@/sections/Manifesto'
 import Modules from '@/sections/Modules'
+import Mcp from '@/sections/Mcp'
 import Workflow from '@/sections/Workflow'
 import Footer from '@/sections/Footer'
 
@@ -18,6 +19,7 @@ export default function App() {
         <Hero />
         <Manifesto />
         <Modules />
+        <Mcp />
         <Workflow />
       </main>
       <Footer />

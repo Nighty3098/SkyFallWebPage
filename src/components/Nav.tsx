@@ -4,6 +4,7 @@ import styles from "./Nav.module.css";
 
 const links = [
   { label: "Modules", href: "#modules" },
+  { label: "MCP", href: "#mcp" },
   { label: "Workflow", href: "#workflow" },
 ];
 

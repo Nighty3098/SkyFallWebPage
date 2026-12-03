@@ -10,11 +10,11 @@ const modules = [
   },
   {
     title: "Telegram Downloader",
-    desc: "Media, documents and messages from channels and groups with speed throttling.",
+    desc: "Media, documents and messages from channels and groups with speed throttling and proxy rotation.",
   },
   {
     title: "Username Search",
-    desc: "Presence across 3,300+ sites using Sherlock and Maigret dual-engine.",
+    desc: "Presence across 3,300+ sites using the Sherlock and Maigret dual engine.",
   },
   {
     title: "Social",
@@ -26,19 +26,15 @@ const modules = [
   },
   {
     title: "Dorking",
-    desc: "7,944 Google dorks across 14 categories via DuckDuckGo or SearXNG.",
+    desc: "7,944 Google dorks across 14 categories via DuckDuckGo or a local SearXNG.",
   },
   {
     title: "Git Research",
-    desc: "User profiling, secret scanning (270+ patterns), email extraction, code dorking.",
-  },
-  {
-    title: "Graph Analytics",
-    desc: "Investigation graphs with 13 entity types, built-in enrichment transforms, and custom transform plugins.",
+    desc: "User profiling, secret scanning (240+ patterns), email extraction and code dorking.",
   },
   {
     title: "Domain Analyzer",
-    desc: "Recon in category tabs: DNS/SSL/headers/WAF, subdomains, CT, threat intel, WhoisFreaks history, DNS history, timeline, reverse WHOIS, IP security.",
+    desc: "16-step recon: DNS, WHOIS, SSL, headers, WAF, subdomains, CT, threat intel and JS secrets.",
   },
   {
     title: "Email OSINT",
@@ -50,11 +46,26 @@ const modules = [
   },
   {
     title: "Phone OSINT",
-    desc: "Validation, carrier lookup, social association, leak checks.",
+    desc: "Validation, carrier lookup, social association and leak checks.",
   },
   {
     title: "MAC Address",
     desc: "BSSID geolocation via Yandex, Apple, Google, Microsoft and Mylnikov, plotted on a map.",
+  },
+  {
+    title: "Wi-Fi Map",
+    badge: "New",
+    desc: "Public access-point map with local WiGLE CSV, JSON and SQLite imports, SSID search and password-aware results.",
+  },
+  {
+    title: "Public Cameras",
+    badge: "New",
+    desc: "camlist.net inventory on a live map — filter by city or country, inspect streams and coordinates.",
+  },
+  {
+    title: "Shodan",
+    badge: "New",
+    desc: "Host lookup, full-text search, facets, DNS, honeyscore, exploits, on-demand scans and alerting.",
   },
   {
     title: "Geo",
@@ -70,27 +81,45 @@ const modules = [
   },
   {
     title: "File Analysis",
-    desc: "Metadata extraction, embedded objects, hash lookups, VirusTotal verdicts.",
+    desc: "Metadata extraction, embedded objects, hash lookups, VirusTotal verdicts and GPS maps.",
+  },
+  {
+    title: "Metadata Cleaner",
+    badge: "New",
+    desc: "Strip EXIF, GPS and document metadata from images, PDF, Office, archives, audio and ebooks.",
   },
   {
     title: "Steganography",
-    desc: "Hidden data detection via LSB, spectral analysis and EOI markers.",
+    desc: "Hidden data detection via LSB, spectral analysis, EOI markers, tail data and ELA heatmaps.",
   },
   {
     title: "Search4Faces",
     desc: "Reverse face search over VK photos — match, age, city and similarity score.",
   },
   {
-    title: "Downloader",
-    desc: "Fetch files, YouTube videos and GitHub repos by link, with progress and optional proxy.",
+    title: "IP Logger",
+    badge: "New",
+    desc: "Serve a tracked page and capture IP, geolocation, ISP, browser and proxy headers on a live hit map.",
+  },
+  {
+    title: "Graph Analytics",
+    desc: "Investigation graphs with 28 entity types, 30 relation types, enrichment transforms and custom plugins.",
+  },
+  {
+    title: "AI Report",
+    desc: "Seven-section report from every panel via local Ollama, with [FACT]/[INFERRED]/[HYPOTHESIS] markers.",
   },
   {
     title: "MCP Server",
-    desc: "96 tools that plug SkyFall into AI agents and LLM workflows.",
+    desc: "181 tools over stdio/SSE that plug SkyFall into AI agents — recon, Telegram, graph edits and cases.",
   },
   {
     title: "Cases",
     desc: "One workspace per investigation with an organised evidence tree and Markdown autosave.",
+  },
+  {
+    title: "Downloader",
+    desc: "Fetch files, YouTube videos and GitHub repos by link, with progress and optional proxy.",
   },
 ];
 
@@ -126,7 +155,7 @@ export default function Modules() {
         <RevealText
           as="h2"
           className="section-title"
-          lines={["22 tools.", "One case file."]}
+          lines={["28 modules.", "One case file."]}
           scrollTrigger
         />
         <p className={styles.subtitle}>
@@ -139,9 +168,12 @@ export default function Modules() {
       <div className={styles.grid}>
         {modules.map((m, i) => (
           <article className={styles.card} key={m.title}>
-            <span className={styles.index}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
+            <div className={styles.top}>
+              <span className={styles.index}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {m.badge && <span className={styles.badge}>{m.badge}</span>}
+            </div>
             <h3 className={styles.title}>{m.title}</h3>
             <p className={styles.desc}>{m.desc}</p>
           </article>

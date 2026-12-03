@@ -68,6 +68,33 @@
   margin-top: auto;
 }
 
+/* ===== github stars ===== */
+
+.stars {
+  position: absolute;
+  top: calc(var(--card-width) * 0.07);
+  right: calc(var(--card-width) * 0.05);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: clamp(0.5rem, 6cqi, 0.95rem);
+  font-weight: 500;
+  line-height: 1;
+  color: gray;
+  transition: color 0.3s ease;
+}
+
+.stars:hover {
+  color: #fff;
+}
+
+.stars svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: currentColor;
+}
+
 /* ===== install command cta ===== */
 
 .copyBtn {

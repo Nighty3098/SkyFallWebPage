@@ -1,11 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { useGithubStars } from '@/lib/api'
 import { useCopyInstallCommand } from '@/lib/install'
 import styles from './Hero.module.css'
+
+const starFormatter = new Intl.NumberFormat('en', {
+  notation: 'compact',
+  maximumFractionDigits: 1,
+})
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null)
   const { copied, copy } = useCopyInstallCommand()
+  const stars = useGithubStars()
 
   useEffect(() => {
     const root = rootRef.current
@@ -70,6 +77,24 @@ export default function Hero() {
       <div className={styles.overlay} aria-hidden="true" />
 
       <div className={styles.card}>
+        <a
+          className={styles.stars}
+          href="https://github.com/Nighty3098/SkyFall"
+          target="_blank"
+          rel="noreferrer"
+          aria-label={
+            stars === null
+              ? 'Open SkyFall on GitHub'
+              : `Open SkyFall on GitHub — ${stars.toLocaleString('en')} stars`
+          }
+          data-hero-fade
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l2.9 6.26 6.6.57-5 4.4 1.5 6.47L12 16.9 5.99 19.7l1.5-6.47-5-4.4 6.6-.57L12 2z" />
+          </svg>
+          <span>{stars === null ? 'GitHub' : starFormatter.format(stars)}</span>
+        </a>
+
         <div className={styles.topLeft}>
           <p className={styles.label}>OSINT Investigation Toolkit</p>
           <h1 className={styles.title}>

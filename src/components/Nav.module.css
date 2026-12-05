@@ -151,7 +151,7 @@
 
 .overlayTop {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   font-size: 0.85rem;
   font-weight: 500;
@@ -159,6 +159,12 @@
 }
 
 .overlayTop button {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.65em 1.3em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
   transition: opacity 0.3s;
 }
 

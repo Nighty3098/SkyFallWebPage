@@ -8,11 +8,7 @@ gsap.registerPlugin(ScrollTrigger, CustomEase)
 CustomEase.create('hop', '0.9, 0, 0.1, 1')
 
 export function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  return false
 }
 
 /** Refresh ScrollTrigger after fonts/images settle. */
